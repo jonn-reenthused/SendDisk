@@ -43,6 +43,8 @@ which shows a hex dump of any track/sector for inspection.
   - `xdisk2.bas` on PC-8801 (PC-8801mkIISR or later recommended)
   - `xdisK2_80.bas` on PC-8001mkII, loaded via `RSLOAD.BAS` over the CMT line
 
+This can be sent across the serial link using the Send XDISK2.BAS option and typing following on the PC88: `load "COM:N81X"`.
+
 ## Protocol notes
 
 - 9600/19200 baud 8N1 with XON/XOFF flow control; optional burst mode
