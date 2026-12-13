@@ -126,6 +126,19 @@ jobs:
         with:
           ref: ${{ needs.version.outputs.tag || github.ref }}
 
+      # Git for Windows 2.56.1.windows.2 in the current runner image no
+      # longer ships unzip, which flutter-action needs to unpack the
+      # SDK. Install it only when missing — remove once upstream fixes
+      # it (actions/runner-images#15504, subosito/flutter-action#408).
+      - name: Provide unzip for Flutter setup
+        if: matrix.target == 'windows'
+        shell: bash
+        run: |
+          if ! command -v unzip >/dev/null 2>&1; then
+            choco install unzip -y --no-progress
+            command -v unzip
+          fi
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
